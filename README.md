@@ -6,11 +6,6 @@ Harmony brings you the ultimate music streaming experience right in your browser
 
 ---
 
-## 📸 Preview
-*(Add your preview image here)*
-
----
-
 ## ✨ Features
 
 ### 🎵 Core Playback
