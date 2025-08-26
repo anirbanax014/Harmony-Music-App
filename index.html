@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony - Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>Harmony</h1>
+            </div>
+            
+            <div class="navigation">
+                <a href="#" class="nav-item active" data-view="home" aria-label="Home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-view="search" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" data-view="library" aria-label="Your Library">
+                    <i class="fas fa-book"></i>
+                    <span>Your Library</span>
+                </a>
+            </div>
+            
+            <div class="library">
+                <div class="library-header">
+                    <h2>Playlists</h2>
+                    <button class="add-playlist-btn" id="create-playlist-btn" aria-label="Create Playlist">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="playlist-list" id="playlist-list">
+                    <div class="playlist-item active" data-playlist-id="liked-songs">
+                        <i class="fas fa-heart"></i>
+                        <span>Liked Songs</span>
+                    </div>
+                    <div class="playlist-item" data-playlist-id="daily-mix-1">
+                        <i class="fas fa-music"></i>
+                        <span>Daily Mix 1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="search-bar" id="search-bar-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for songs, artists, or playlists" aria-label="Search">
+                </div>
+                <div class="user-actions">
+                    <div class="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section" id="content-section">
+                <!-- Home View -->
+                <div class="view active" id="home-view">
+                    <div class="section-header">
+                        <h2 id="section-title">Discover Weekly</h2>
+                        <p id="section-description">Your weekly mixtape of fresh music. Enjoy new music and deep cuts picked for you. Updates every Monday.</p>
+                    </div>
+                    
+                    <div class="content-tabs">
+                        <button class="tab active" data-tab="all">All</button>
+                        <button class="tab" data-tab="music">Music</button>
+                        <button class="tab" data-tab="podcasts">Podcasts</button>
+                    </div>
+                    
+                    <div class="song-grid" id="song-grid">
+                        <!-- Songs will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <!-- Search View -->
+                <div class="view" id="search-view">
+                    <div class="search-results">
+                        <h3>Search Results</h3>
+                        <div class="song-grid" id="search-results-grid">
+                            <!-- Search results will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Library View -->
+                <div class="view" id="library-view">
+                    <div class="library-content">
+                        <h3>Your Library</h3>
+                        <div class="library-items" id="library-items">
+                            <!-- Library items will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Queue View -->
+                <div class="view" id="queue-view">
+                    <div class="queue-content">
+                        <div class="queue-header">
+                            <h3>Now Playing Queue</h3>
+                            <button class="clear-queue-btn" id="clear-queue-btn">Clear Queue</button>
+                        </div>
+                        <div class="queue-list" id="queue-list">
+                            <!-- Queue items will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lyrics View -->
+                <div class="view" id="lyrics-view">
+                    <div class="lyrics-content">
+                        <div class="lyrics-header">
+                            <h3 id="lyrics-song-title">Song Title</h3>
+                            <p id="lyrics-song-artist">Artist Name</p>
+                        </div>
+                        <div class="lyrics-container" id="lyrics-container">
+                            <div class="no-lyrics">
+                                <p>No lyrics available for this song.</p>
+                                <button class="add-lyrics-btn" id="add-lyrics-btn">Add Lyrics</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Player Bar -->
+        <div class="player-bar">
+            <div class="now-playing">
+                <div class="song-info">
+                    <div class="song-title" id="player-song-title">No song playing</div>
+                    <div class="song-artist" id="player-song-artist">Select a song</div>
+                </div>
+                <div class="song-actions">
+                    <button class="action-btn" id="like-btn" aria-label="Like">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <button class="action-btn" id="add-to-playlist-btn" aria-label="Add to Playlist">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="action-btn" id="add-to-queue-btn" aria-label="Add to Queue">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <div class="controls">
+                    <button class="control-btn" id="shuffle-btn" aria-label="Shuffle">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn" id="prev-btn" aria-label="Previous">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-pause" id="play-pause-btn" aria-label="Play/Pause">
+                        <i class="fas fa-play" id="play-icon"></i>
+                    </button>
+                    <button class="control-btn" id="next-btn" aria-label="Next">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="repeat-btn" aria-label="Repeat">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="progress-container">
+                    <span class="time" id="current-time">0:00</span>
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <span class="time" id="duration">0:00</span>
+                </div>
+                
+                <div class="skip-controls">
+                    <button class="skip-btn" id="skip-backward-btn" aria-label="Skip Backward">
+                        <i class="fas fa-backward"></i> 10s
+                    </button>
+                    <button class="skip-btn" id="skip-forward-btn" aria-label="Skip Forward">
+                        <i class="fas fa-forward"></i> 10s
+                    </button>
+                </div>
+            </div>
+            
+            <div class="player-options">
+                <button class="option-btn" id="lyrics-btn" aria-label="Lyrics">
+                    <i class="fas fa-closed-captioning"></i>
+                </button>
+                <div class="volume-container">
+                    <button class="option-btn" id="volume-btn" aria-label="Volume">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="volume-slider" id="volume-slider">
+                        <div class="volume-progress" id="volume-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Playlist Modal -->
+    <div class="modal" id="create-playlist-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Playlist</h2>
+                <button class="close-modal" id="close-modal-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="playlist-name">Playlist Name</label>
+                    <input type="text" id="playlist-name" placeholder="Enter playlist name">
+                </div>
+                <div class="form-group">
+                    <label for="playlist-description">Description (Optional)</label>
+                    <textarea id="playlist-description" placeholder="Enter playlist description"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="cancel-btn" id="cancel-create-btn">Cancel</button>
+                    <button class="create-btn" id="confirm-create-btn">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add to Playlist Modal -->
+    <div class="modal" id="add-to-playlist-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add to Playlist</h2>
+                <button class="close-modal" id="close-add-modal-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="playlist-options" id="playlist-options">
+                    <!-- Playlist options will be dynamically added here -->
+                </div>
+                <div class="form-actions">
+                    <button class="cancel-btn" id="cancel-add-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Lyrics Modal -->
+    <div class="modal" id="add-lyrics-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Lyrics</h2>
+                <button class="close-modal" id="close-lyrics-modal-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="lyrics-text">Lyrics</label>
+                    <textarea id="lyrics-text" placeholder="Enter song lyrics here" rows="10"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="cancel-btn" id="cancel-lyrics-btn">Cancel</button>
+                    <button class="create-btn" id="save-lyrics-btn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div class="notification-container" id="notification-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
